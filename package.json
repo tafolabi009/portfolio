@@ -1,6 +1,6 @@
 {
   "name": "portfolio",
-  "homepage": "https://folabi-portfolio.pages.dev",
+  "homepage": "https://folabi.tech",
   "description": "Portfolio site for Afolabi Oluwatosin Abioye",
   "repository": "https://github.com/tafolabi009/portfolio.git",
   "author": "Afolabi Oluwatosin Abioye",
@@ -11,7 +11,7 @@
     "dev": "remix vite:dev",
     "start": "wrangler pages dev ./build/client",
     "postinstall": "node ./scripts/draco.cjs",
-    "deploy": "npm run build && wrangler pages deploy ./build/client --project-name portfolio",
+    "deploy": "npm run build && wrangler pages deploy ./build/client --project-name folabi-portfolio",
     "dev:storybook": "storybook dev -p 6006",
     "build:storybook": "storybook build",
     "deploy:storybook": "wrangler pages deploy ./storybook-static --project-name portfolio-storybook --branch main"
