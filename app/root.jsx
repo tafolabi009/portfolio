@@ -48,6 +48,7 @@ function Document({ theme, canonical, children }) {
         <Meta />
         <Links />
         {canonical && <link rel="canonical" href={canonical} />}
+        {canonical && <meta property="og:url" content={canonical} />}
       </head>
       <body id="top">
         {children}
