@@ -12,6 +12,7 @@ import rehypeSlug from 'rehype-slug';
 import rehypePrism from '@mapbox/rehype-prism';
 
 export default defineConfig({
+  optimizeDeps: { include: ['@mdx-js/react'] },
   assetsInclude: ['**/*.glb', '**/*.hdr', '**/*.glsl'],
   build: {
     assetsInlineLimit: 1024,
@@ -27,6 +28,7 @@ export default defineConfig({
     }),
     remixCloudflareDevProxy(),
     remix({
+      ignoredRouteFiles: ['routes/projects.[a-z]*'],
       routes(defineRoutes) {
         return defineRoutes(route => {
           route('/', 'routes/home/route.js', { index: true });

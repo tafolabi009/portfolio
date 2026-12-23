@@ -1,138 +1,37 @@
-import { DecoderText } from '~/components/decoder-text';
-import { Heading } from '~/components/heading';
-import { Section } from '~/components/section';
-import { useTheme } from '~/components/theme-provider';
-import { tokens } from '~/components/theme-provider/theme';
-import { Transition } from '~/components/transition';
-import { VisuallyHidden } from '~/components/visually-hidden';
-import { Link as RouterLink } from '@remix-run/react';
-import { useHasMounted, useInterval, usePrevious, useScrollToHash } from '~/hooks';
-import { useEffect, useState } from 'react';
-import { cssProps } from '~/utils/style';
+import { useState, useEffect } from 'react';
+import { Scene } from './scene';
 import config from '~/config.json';
-import { DisplacementSphere } from './displacement-sphere';
-import styles from './intro.module.css';
 
-export function Intro({ id, sectionRef, scrollIndicatorHidden, ...rest }) {
-  const { theme } = useTheme();
-  const { disciplines } = config;
-  const [disciplineIndex, setDisciplineIndex] = useState(0);
-  const prevTheme = usePrevious(theme);
-  const introLabel = [disciplines.slice(0, -1).join(', '), disciplines.slice(-1)[0]].join(
-    ', and '
-  );
-  const currentDiscipline = disciplines.find((item, index) => index === disciplineIndex);
-  const titleId = `${id}-title`;
-  const scrollToHash = useScrollToHash();
-  const hasMounted = useHasMounted();
-
-  useInterval(
-    () => {
-      const index = (disciplineIndex + 1) % disciplines.length;
-      setDisciplineIndex(index);
-    },
-    5000,
-    theme
-  );
-
+const roles = config.disciplines;
+export function Intro() {
+  const [index, setIndex] = useState(0);
   useEffect(() => {
-    if (prevTheme && prevTheme !== theme) {
-      setDisciplineIndex(0);
-    }
-  }, [theme, prevTheme]);
-
-  const handleScrollClick = event => {
-    event.preventDefault();
-    scrollToHash(event.currentTarget.href);
-  };
-
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const timer = setInterval(() => {
+      if (!reduced.matches && !document.hidden) setIndex(i => (i + 1) % roles.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
   return (
-    <Section
-      className={styles.intro}
-      as="section"
-      ref={sectionRef}
-      id={id}
-      aria-labelledby={titleId}
-      tabIndex={-1}
-      {...rest}
-    >
-      <Transition in key={theme} timeout={3000}>
-        {({ visible, status }) => (
-          <>
-            {hasMounted && <DisplacementSphere />}
-            <header className={styles.text}>
-              <h1 className={styles.name} data-visible={visible} id={titleId}>
-                <DecoderText text={config.name} delay={500} />
-              </h1>
-              <Heading level={1} as="h4" className={styles.title}>
-                <VisuallyHidden className={styles.label}>
-                  {`${config.role} + ${introLabel}`}
-                </VisuallyHidden>
-                <span aria-hidden className={styles.row}>
-                  <span
-                    className={styles.word}
-                    data-status={status}
-                    style={cssProps({ delay: tokens.base.durationXS })}
-                  >
-                    {config.role}
-                  </span>
-                  <span className={styles.line} data-status={status} />
-                </span>
-                <div className={styles.row}>
-                  {disciplines.map(item => (
-                    <Transition
-                      unmount
-                      in={item === currentDiscipline}
-                      timeout={{ enter: 3000, exit: 2000 }}
-                      key={item}
-                    >
-                      {({ status, nodeRef }) => (
-                        <span
-                          aria-hidden
-                          ref={nodeRef}
-                          className={styles.word}
-                          data-plus={true}
-                          data-status={status}
-                          style={cssProps({ delay: tokens.base.durationL })}
-                        >
-                          {item}
-                        </span>
-                      )}
-                    </Transition>
-                  ))}
-                </div>
-              </Heading>
-            </header>
-            <RouterLink
-              to="/#project-1"
-              className={styles.scrollIndicator}
-              data-status={status}
-              data-hidden={scrollIndicatorHidden}
-              onClick={handleScrollClick}
-            >
-              <VisuallyHidden>Scroll to projects</VisuallyHidden>
-            </RouterLink>
-            <RouterLink
-              to="/#project-1"
-              className={styles.mobileScrollIndicator}
-              data-status={status}
-              data-hidden={scrollIndicatorHidden}
-              onClick={handleScrollClick}
-            >
-              <VisuallyHidden>Scroll to projects</VisuallyHidden>
-              <svg
-                aria-hidden
-                stroke="currentColor"
-                width="43"
-                height="15"
-                viewBox="0 0 43 15"
-              >
-                <path d="M1 1l20.5 12L42 1" strokeWidth="2" fill="none" />
-              </svg>
-            </RouterLink>
-          </>
-        )}
-      </Transition>
-    </Section>
+    <section id="intro" className="hero">
+      <Scene />
+      <div className="identity">
+        <h1>{config.name}</h1>
+        <div className="role">
+          {config.role}
+          <span className="line" />
+        </div>
+        <div className="role second">
+          <span className="plus">+</span>
+          <span key={index}>{roles[index]}</span>
+        </div>
+        <a className="mobileCompany" href="https://www.genovotech.com/">
+          Genovo Technologies ↗
+        </a>
+      </div>
+      <a className="scroll" href="#project-1" aria-label="Scroll to projects">
+        <span />
+      </a>
+    </section>
   );
 }

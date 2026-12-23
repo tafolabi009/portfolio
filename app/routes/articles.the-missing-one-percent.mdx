@@ -1,0 +1,45 @@
+---
+title: The missing one percent
+abstract: A small experiment in how a synthetic dataset can pass every row check and still lose an entire class of examples.
+date: '2026-12-23'
+topic: Machine learning
+project: synthos
+---
+
+Imagine a delivery dataset with 10,000 orders. A hundred of them arrived after two failed delivery attempts. The other 9,900 arrived on the first try.
+
+Now imagine a generator that produces 10,000 perfectly formatted orders. Every timestamp is valid. Every address has a postcode. Every delivery succeeded on the first try.
+
+If I were training a model to decide which customers need a call before dispatch, I would want those hundred difficult orders back.
+
+## A check that can pass for the wrong reason
+
+Start with a rule that says the number of attempts must be between one and three. Both datasets pass. The rule describes a single record, so it has no way to tell us that a whole group of records disappeared.
+
+This is one reason I work on [Synthos](/projects/synthos). I want to know which distinctions a dataset preserves before I spend compute training a model on it.
+
+Here’s a tiny version of the comparison. The numbers are illustrative.
+
+```python
+from collections import Counter
+
+reference = [1] * 9900 + [3] * 100
+candidate = [1] * 10000
+
+def shares(rows):
+    return {k: n / len(rows) for k, n in Counter(rows).items()}
+
+before, after = shares(reference), shares(candidate)
+for k in sorted(before.keys() | after.keys()):
+    print(k, before.get(k, 0), after.get(k, 0))
+```
+
+The important line is the union of the keys. Loop over the candidate alone and the missing category never makes it into the report.
+
+## What if the count looks right?
+
+Put the hundred difficult deliveries back, but distribute them randomly across routes. The overall count is now perfect. If the original failures were concentrated on two routes, the generator has erased a relationship that could help us plan deliveries.
+
+I’d repeat the comparison within each route, keep the sample sizes visible, then test a small model against a held-out set of real deliveries. I’d look separately at the orders that needed another attempt. A model that predicts first-time success for everyone already gets 99 percent of this example right.
+
+That last number is why I’d start a validation report with a question for the team. Which examples would change a decision if we lost them?

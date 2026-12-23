@@ -1,56 +1,17 @@
-<p align="center">
-  <img src="/public/favicon.svg" width="50" alt="Logo" />
-</p>
-<h1 align="center">Personal portfolio</h1>
+# Oluwatosin Afolabi
 
+Personal portfolio built with Remix, React, Blender and Three.js.
 
+Use Node 22 and run `npm ci --legacy-peer-deps`, followed by `npm run dev`. The development server runs at http://localhost:7777. Run `npm run build` to generate the Cloudflare Pages build. The contact action uses Amazon SES and the variables listed in .dev.vars.example.
 
-A design portfolio to showcase creative work, built with React and optimized with the latest tools. It features buttery smooth animations, a dark mode, full responsiveness, accessibility features, and a clean, minimalist design. The site is statically generated with Remix, deployed on Cloudflare Pages, and employs modern CSS techniques including Grid, CSS modules, custom properties, and fluid / responsive typography. It also comes with media-rich project pages for case studies. View the [live site](https://folabi-portfolio.pages.dev) or check out a live version of the [components storybook](https://storybook.folabi-portfolio.pages.dev).
+## Content
 
-## Install & run
+Edit app/work.js to update the featured projects and archive. Screens in app/routes/home/home.jsx follow the featured order. The Asphallea and Synthos previews use local WebP exports from the product designs.
 
-Make sure you have nodejs `19.9.0` or higher and npm `9.6.3` or higher installed. Install dependencies with:
+## Models
 
-```bash
-npm install
-```
+The editable files are design/phase.blend and design/laptop.blend. Export GLBs to public/models, retaining the Phase, Lid and Display object names and the UV maps. The procedural source is design/models.py. Running it with Blender replaces both editable files and GLBs, so save any manual work separately first. The Three.js scene loads only near the viewport and keeps an image fallback.
 
-Once it's done start up a local server with:
+## License
 
-```bash
-npm run dev
-```
-
-To view the components storybook:
-
-```bash
-npm run dev:storybook
-```
-
-## Deployment
-
-I've set up the site using Cloudflare for hosting. Deploy the site to Cloudflare Pages:
-
-```bash
-npm run deploy
-```
-
-## Permissions
-
-I'm cool with anyone using the code or parts of the code for their own site, it is open source so people can learn from it and adapt it. However, I would encourage you to modify the theme and components it to make it your own. If you are using the site's design largely unmodified, I'd appreciate being credited as the designer of the website.
-
-I do not give permission to present any of my projects as your own (this is being actively used as my portfolio site and these are my real projects I've worked on).
-
-## FAQs
-
-<details>
-  <summary>How do I change the color on the <code>DisplacementSphere</code> (blobby rotating thing in the background).</summary>
-  
-  You'll need to edit the fragment shader. [Check out this issue for more details](https://github.com/tafolabi009/portfolio/issues/19#issuecomment-870996615).
-</details>
-
-<details>
-  <summary>How do I get the contact form to work?</summary>
-  
-  To get the contact form working create an AWS account and set up SES (Simple Email service). Then plug in your details into `.dev.vars.example` and rename it to `.dev.vars`. You'll also need to add these as enviroment variables in the Cloudflare dashboard for it to work in production. Or if you don't mind sending through gmail use [nodemailer](https://nodemailer.com/) instead.
-</details>
+See LICENSE for the MIT terms for the code. The DM Sans license is in public/fonts.

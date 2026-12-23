@@ -1,40 +1,8 @@
-__  __  __
-\ \ \ \ \/
- \ \/\ \
-  \/  \/
+Oluwatosin Abioye Afolabi
+Software engineer and founder of Genovo Technologies
+Lagos, Nigeria
+https://github.com/tafolabi009
+https://linkedin.com/in/tafolabi009
 
-The humans.txt file explains the team, technology,
-and graphic assets behind this site humanstxt.org.
-
-_______________________________________________________________________________
-
-DESIGNER | デザイナー
-
-Afolabi Oluwatosin Abioye
-AI/ML Engineer • Software Developer • Cybersecurity Specialist • Founder
-
-Design tools:
-VS Code
-Python
-Rust
-TypeScript
-
-linkedin.com/in/tafolabi009
-github.com/tafolabi009
-
-_______________________________________________________________________________
-
-TECHNOLOGY | テクノロジー
-
-React
-Remix
-Three.js
-Framer Motion
-
-_______________________________________________________________________________
-
-FONTS | フォント
-
-Gotham
-IPA Gothic Regular
-Hiragino Kaku Gothic W8
+React, Remix, Blender and Three.js
+DM Sans

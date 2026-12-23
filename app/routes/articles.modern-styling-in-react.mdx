@@ -1,48 +1,28 @@
 ---
-title: SQL tips to remeber
-abstract: If anyone is interested in developing their skills in SQL, a quick thought based on my experience that might be helpful.
-
-💬 Here are some tips for developing this skill:
-date: '2025-3-26'
-banner: /static/modern-styling-in-react-banner.jpg
-featured: true
+title: Practising SQL with a single question
+abstract: How to practise filtering, grouping and joins with a small order history.
+date: '2025-03-26'
+topic: Databases
 ---
-1. Understand the Basics
 
-Start with the fundamentals: SELECT, INSERT, UPDATE, DELETE, and basic filtering (WHERE).
-Learn about data types and their importance.
+Which customers placed at least two paid orders in March? A small question like this is enough to practise several parts of SQL together.
 
+## Filter before counting
 
-2. Practice on Real Datasets
+Start with an orders table containing a customer ID, payment status and order timestamp. Include the first instant of March and exclude the first instant of April. That keeps late orders on the last day of March in the result.
 
-Use free datasets (e.g., Kaggle, public APIs) to create your own database.
-Practice writing queries to solve practical problems, like data analysis or reporting.
+```sql
+SELECT customer_id, COUNT(*) AS paid_orders
+FROM orders
+WHERE status = 'paid'
+  AND ordered_at >= '2025-03-01'
+  AND ordered_at < '2025-04-01'
+GROUP BY customer_id
+HAVING COUNT(*) >= 2;
+```
 
+The WHERE clause chooses the rows to count. HAVING filters the groups after counting.
 
-3. Master Joins and Relationships
+## Add a join
 
-Get comfortable with INNER, LEFT, RIGHT, and FULL OUTER JOINs.
-Understand primary keys, foreign keys, and normalization concepts.
-
-
-4. Optimize Queries
-
-Learn how to use indexes and analyze query performance.
-Understand the cost of operations like GROUP BY and ORDER BY.
-
-
-5. Explore Advanced Topics
-
-Dive into window functions, subqueries, and CTEs (Common Table Expressions).
-Learn about database transactions and ACID properties.
-
-
-6. Use SQL Daily
-
-Incorporate SQL into your workflow—whether through data exploration, building reports, or troubleshooting.
-
-
-7. Learn from Others
-
-Join forums like Stack Overflow or SQL-specific communities.
-Read others' solutions to real-world problems; it’s a great way to see alternate approaches.
+Try adding customer names from a second table. Then join each order to its line items. Does the count change? An order with three items can now appear three times. Count distinct order IDs or aggregate the orders before joining to keep the original meaning.

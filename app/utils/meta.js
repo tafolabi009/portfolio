@@ -1,6 +1,6 @@
 import config from '~/config.json';
 
-const { name, url, twitter } = config;
+const { name, url } = config;
 const defaultOgImage = `${url}/social-image.png`;
 
 export function baseMeta({
@@ -27,8 +27,6 @@ export function baseMeta({
     { property: 'twitter:card', content: 'summary_large_image' },
     { property: 'twitter:description', content: description },
     { property: 'twitter:title', content: titleText },
-    { property: 'twitter:site', content: url },
-    { property: 'twitter:creator', content: twitter },
     { property: 'twitter:image', content: ogImage },
   ];
 }

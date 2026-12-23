@@ -1,0 +1,47 @@
+---
+title: Where should a compiler point when a type is wrong?
+abstract: Follow a misplaced string through a lexer, a parser and a type checker to see why useful errors start early.
+date: '2026-12-23'
+topic: Compilers
+project: tocin
+---
+
+Suppose a compiler gives you this message.
+
+```text
+Expected an integer. Found a string.
+```
+
+You know what went wrong. Finding it in a file with thirty function calls is a different problem.
+
+Working on [TocinLang](/projects/tocin) involves a long journey from source text to LLVM IR. For diagnostics, I find it useful to walk that journey backwards. What information will the type checker need, and which earlier stage is in the best position to save it?
+
+## The smallest useful underline
+
+Consider this example in a toy language. The second argument to repeat is a count.
+
+```text
+repeat("hello", "3")
+                ^^^
+Argument 2 expects an integer, but "3" is a string.
+```
+
+The checker can identify the offending argument because it has the function signature and the types of the expressions. By this point, the original spelling might already be gone. A string literal may be stored as its decoded value, without the quotes.
+
+Searching the file for the value 3 won’t help much if the line also contains a 3 in a comment, a variable name or another argument.
+
+## Keep a receipt for the text
+
+The lexer already knows where each token starts and ends. It can store a pair of offsets with the token. I like a half-open range, where the first offset belongs to the token and the last is the first byte after it.
+
+```text
+source[16:19]  →  "3"
+```
+
+The parser can give each argument its own range and keep a wider range for the whole call. When the checker finds the mismatch, it can point to the argument. When the number of arguments is wrong, it can point to the call.
+
+## A test worth keeping
+
+Put two identical string literals on the same line. Give the first one a valid string parameter and the second one an integer parameter. Check that the diagnostic highlights only the second literal.
+
+Then put a multibyte character in the first string. Byte offsets still identify the right source slice, but a renderer that treats every byte as one display column will move the caret. A test that checks only the error message misses both problems.

@@ -26,7 +26,7 @@ export const socialLinks = [
     icon: 'linkedin',
   },
   {
-    label: 'Github',
+    label: 'GitHub',
     url: `https://github.com/${config.github}`,
     icon: 'github',
   },

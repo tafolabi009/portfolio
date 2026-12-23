@@ -1,6 +1,6 @@
 {
-  "short_name": "Afolabi Oluwatosin Abioye",
-  "name": "Portfolio of Afolabi Oluwatosin Abioye",
+  "short_name": "Oluwatosin Afolabi",
+  "name": "Portfolio of Oluwatosin Afolabi",
   "icons": [
     {
       "src": "shortcut.png",
@@ -20,6 +20,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#111111",
-  "background_color": "#111111"
+  "theme_color": "#0b0d12",
+  "background_color": "#0b0d12"
 }

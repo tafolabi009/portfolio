@@ -1,0 +1,43 @@
+---
+title: What moves when you move a cursor?
+abstract: A gap buffer makes typing cheap by choosing when to move bytes. Here’s how to see that trade-off in a five-letter document.
+date: '2026-12-23'
+topic: Systems
+---
+
+One of my [native editor projects](https://github.com/tafolabi009/Code-editor) uses a gap buffer. It’s a wonderfully literal data structure. Leave some unused space in the text, then put the next character there.
+
+Take the word Lagos. The dots below represent spare capacity. They never show up in the document.
+
+```text
+L a · · · g o s
+```
+
+There are two letters before the gap and three after it. Reading the document means reading those two runs in order. Insert an r and the first run grows by one.
+
+```text
+L a r · · g o s
+```
+
+That typo costs one byte to insert in this ASCII example. Backspace can undo it by moving the start of the gap back one position. Nothing after the gap needs to move.
+
+## Clicking at the end
+
+Go back to the original word and click after the s. An editor can record the new cursor position immediately and leave the gap alone. If the next action is a second click, it has avoided a copy.
+
+If the next action is typing an exclamation mark, the editor finally has to bring the gap to the cursor. It moves the three letters after the gap to the left and writes the new byte.
+
+```text
+L a g o s · · ·
+L a g o s ! · ·
+```
+
+On a long document the first keystroke after a jump may pay for a large copy. The next few keystrokes are cheap again, provided the gap has room.
+
+## What I’d benchmark
+
+A loop that types ten thousand characters at the end of a file answers only one question. I’d also measure alternating edits at opposite ends of the file and a series of jumps followed by a single insertion.
+
+For each workload, record bytes moved per edit and the slowest few keystrokes. Separate copies caused by moving the gap from copies caused by growing the allocation. They suggest different fixes.
+
+One more test belongs outside the benchmark. Search for a word that straddles the gap. A fast search of each contiguous run can miss the very first word in our document.

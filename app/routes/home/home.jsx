@@ -1,241 +1,98 @@
-import taskrTextureLarge from '~/assets/taskr-new-large.jpg';
-import taskrTexturePlaceholder from '~/assets/taskr-new-placeholder.jpg';
-import taskrTexture from '~/assets/taskr-new.jpg';
-import tocinTextureLarge from '~/assets/tocin-language-new-large.jpg';
-import tocinTexturePlaceholder from '~/assets/tocin-language-new-placeholder.jpg';
-import tocinTexture from '~/assets/tocin-language-new.jpg';
-import synthosTextureLarge from '~/assets/synthos-large.jpg';
-import synthosTexturePlaceholder from '~/assets/synthos-placeholder.jpg';
-import synthosTexture from '~/assets/synthos.jpg';
-import resonanceTextureLarge from '~/assets/resonance-nn-large.jpg';
-import resonanceTexturePlaceholder from '~/assets/resonance-nn-placeholder.jpg';
-import resonanceTexture from '~/assets/resonance-nn.jpg';
-import rtosTextureLarge from '~/assets/tosin-rtos-large.jpg';
-import rtosTexturePlaceholder from '~/assets/tosin-rtos-placeholder.jpg';
-import rtosTexture from '~/assets/tosin-rtos.jpg';
-import epochTextureLarge from '~/assets/epoch-vcs-large.jpg';
-import epochTexturePlaceholder from '~/assets/epoch-vcs-placeholder.jpg';
-import epochTexture from '~/assets/epoch-vcs.jpg';
-import { Footer } from '~/components/footer';
-import { baseMeta } from '~/utils/meta';
 import { Intro } from './intro';
-import { Profile } from './profile';
-import { ProjectSummary } from './project-summary';
-import { useEffect, useRef, useState } from 'react';
-import config from '~/config.json';
-import styles from './home.module.css';
+import { Scene } from './scene';
+import { work, archive, company } from '~/work';
+import { baseMeta } from '~/utils/meta';
+import tocin from '~/assets/tocin-language-new.jpg';
+import rtos from '~/assets/tosin-rtos.jpg';
+import epoch from '~/assets/epoch-vcs.jpg';
 
-// Prefetch draco decoader wasm
-export const links = () => {
-  return [
-    {
-      rel: 'prefetch',
-      href: '/draco/draco_wasm_wrapper.js',
-      as: 'script',
-      type: 'text/javascript',
-      importance: 'low',
-    },
-    {
-      rel: 'prefetch',
-      href: '/draco/draco_decoder.wasm',
-      as: 'fetch',
-      type: 'application/wasm',
-      importance: 'low',
-    },
-  ];
-};
-
-export const meta = () => {
-  return baseMeta({
-    title: 'Founder & CEO, Genovo Technologies | AI Researcher & Systems Engineer',
-    description: `Portfolio of ${config.name} — Founder & CEO at Genovo Technologies (NVIDIA Inception). AI researcher, systems engineer, and HPC specialist. 6 published research papers. Builder of compilers, operating systems, and novel ML architectures.`,
+const screens = [
+  '/models/asphallea.webp',
+  '/models/synthos.webp',
+  '/models/ten.svg',
+  tocin,
+  rtos,
+  epoch,
+];
+export const meta = () =>
+  baseMeta({
+    title: 'Software engineer & founder of Genovo Technologies',
+    description:
+      'Oluwatosin Afolabi builds AI security tools, compilers and operating systems in Lagos, Nigeria. Explore his engineering projects and research.',
   });
-};
 
-export const Home = () => {
-  const [visibleSections, setVisibleSections] = useState([]);
-  const [scrollIndicatorHidden, setScrollIndicatorHidden] = useState(false);
-  const intro = useRef();
-  const projectOne = useRef();
-  const projectTwo = useRef();
-  const projectThree = useRef();
-  const projectFour = useRef();
-  const projectFive = useRef();
-  const projectSix = useRef();
-  const details = useRef();
-
-  useEffect(() => {
-    const sections = [intro, projectOne, projectTwo, projectThree, projectFour, projectFive, projectSix, details];
-
-    const sectionObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const section = entry.target;
-            observer.unobserve(section);
-            if (visibleSections.includes(section)) return;
-            setVisibleSections(prevSections => [...prevSections, section]);
-          }
-        });
-      },
-      { rootMargin: '0px 0px -10% 0px', threshold: 0.1 }
-    );
-
-    const indicatorObserver = new IntersectionObserver(
-      ([entry]) => {
-        setScrollIndicatorHidden(!entry.isIntersecting);
-      },
-      { rootMargin: '-100% 0px 0px 0px' }
-    );
-
-    sections.forEach(section => {
-      sectionObserver.observe(section.current);
-    });
-
-    indicatorObserver.observe(intro.current);
-
-    return () => {
-      sectionObserver.disconnect();
-      indicatorObserver.disconnect();
-    };
-  }, [visibleSections]);
-
+export function Home() {
   return (
-    <div className={styles.home}>
-      <Intro
-        id="intro"
-        sectionRef={intro}
-        scrollIndicatorHidden={scrollIndicatorHidden}
-      />
-      <ProjectSummary
-        id="project-1"
-        sectionRef={projectOne}
-        visible={visibleSections.includes(projectOne.current)}
-        index={1}
-        title="SynthOS — AI Data Validation Platform"
-        description="The first synthetic data validation platform with model collapse detection. Multi-scale cascade validation using 15+ proxy models, predicting collapse with 90%+ accuracy before $100M training runs. Built at Genovo Technologies (NVIDIA Inception)."
-        buttonText="View project"
-        buttonLink="/projects/synthos"
-        model={{
-          type: 'laptop',
-          alt: 'SynthOS validation dashboard',
-          textures: [
-            {
-              srcSet: `${synthosTexture} 1280w, ${synthosTextureLarge} 2560w`,
-              placeholder: synthosTexturePlaceholder,
-            },
-          ],
-        }}
-      />
-      <ProjectSummary
-        id="project-2"
-        alternate
-        sectionRef={projectTwo}
-        visible={visibleSections.includes(projectTwo.current)}
-        index={2}
-        title="Resonance Neural Networks"
-        description="Novel ML architecture replacing attention with FFT-based spectral processing. O(n log n) complexity, 3–28× speedup over transformers, 83% fewer parameters, 260K-token context. Accepted to AAAI 2026 Workshop."
-        buttonText="View project"
-        buttonLink="/projects/resonance-nn"
-        model={{
-          type: 'laptop',
-          alt: 'Resonance Neural Network architecture',
-          textures: [
-            {
-              srcSet: `${resonanceTexture} 1280w, ${resonanceTextureLarge} 2560w`,
-              placeholder: resonanceTexturePlaceholder,
-            },
-          ],
-        }}
-      />
-      <ProjectSummary
-        id="project-3"
-        sectionRef={projectThree}
-        visible={visibleSections.includes(projectThree.current)}
-        index={3}
-        title="TosinLang — Systems Programming Language"
-        description="A statically-typed language targeting LLVM IR with goroutine-style concurrency, NUMA-aware scheduling, and V8 integration. Built from scratch — Lexer, Parser, Semantic Analyzer, and code generator."
-        buttonText="View project"
-        buttonLink="/projects/tocin"
-        model={{
-          type: 'laptop',
-          alt: 'TosinLang compiler',
-          textures: [
-            {
-              srcSet: `${tocinTexture} 1280w, ${tocinTextureLarge} 2560w`,
-              placeholder: tocinTexturePlaceholder,
-            },
-          ],
-        }}
-      />
-      <ProjectSummary
-        id="project-4"
-        alternate
-        sectionRef={projectFour}
-        visible={visibleSections.includes(projectFour.current)}
-        index={4}
-        title="tosin_rtos — Real-Time Operating System"
-        description="A from-scratch x86 RTOS: custom 512-byte bootloader, preemptive scheduler with 16 priority levels, ~100-cycle context switches, best-fit heap allocator, IPC primitives, and interactive shell — all in ~20KB."
-        buttonText="View project"
-        buttonLink="/projects/tosin-rtos"
-        model={{
-          type: 'laptop',
-          alt: 'tosin_rtos kernel shell',
-          textures: [
-            {
-              srcSet: `${rtosTexture} 1280w, ${rtosTextureLarge} 2560w`,
-              placeholder: rtosTexturePlaceholder,
-            },
-          ],
-        }}
-      />
-      <ProjectSummary
-        id="project-5"
-        sectionRef={projectFive}
-        visible={visibleSections.includes(projectFive.current)}
-        index={5}
-        title="EPOCH VCS — Distributed Version Control"
-        description="Distributed VCS built in Rust using Merkle DAGs for history tracking, delta compression for large binary assets, and cryptographic verification for tamper-proof repositories."
-        buttonText="View project"
-        buttonLink="/projects/epoch-vcs"
-        model={{
-          type: 'laptop',
-          alt: 'EPOCH VCS branching visualization',
-          textures: [
-            {
-              srcSet: `${epochTexture} 1280w, ${epochTextureLarge} 2560w`,
-              placeholder: epochTexturePlaceholder,
-            },
-          ],
-        }}
-      />
-      <ProjectSummary
-        id="project-6"
-        alternate
-        sectionRef={projectSix}
-        visible={visibleSections.includes(projectSix.current)}
-        index={6}
-        title="Taskr — Global Talent Marketplace"
-        description="Flutter + Node.js marketplace connecting African professionals to international clients. AI-powered matching, cross-border payments (Stripe + Paystack), serving 5K+ concurrent users across Nigeria, US, UK."
-        buttonText="View project"
-        buttonLink="/projects/taskr"
-        model={{
-          type: 'laptop',
-          alt: 'Taskr marketplace application',
-          textures: [
-            {
-              srcSet: `${taskrTexture} 1280w, ${taskrTextureLarge} 2560w`,
-              placeholder: taskrTexturePlaceholder,
-            },
-          ],
-        }}
-      />
-      <Profile
-        sectionRef={details}
-        visible={visibleSections.includes(details.current)}
-        id="details"
-      />
-      <Footer />
-    </div>
+    <>
+      <Intro />
+      <section aria-label="Projects">
+        {work.map(({ slug, title, area, summary }, i) => (
+          <section className="entry" id={'project-' + (i + 1)} key={slug}>
+            <div className="copy">
+              <div className="kicker">
+                0{i + 1} &nbsp; / &nbsp; {area}
+              </div>
+              <h2>{title}</h2>
+              <p>{summary}</p>
+              <a className="button" href={'/projects/' + slug}>
+                View project <span>→</span>
+              </a>
+            </div>
+            <Scene screen={screens[i]} reverse={i % 2 === 1} />
+          </section>
+        ))}
+        <details>
+          <summary>More projects ({archive.length})</summary>
+          {archive.map(p => (
+            <a key={p.slug} className="row" href={'/projects/' + p.slug}>
+              {p.title}
+              <span>↗</span>
+            </a>
+          ))}
+        </details>
+      </section>
+      <section id="details" className="about">
+        <img
+          src="/oluwatosin.webp"
+          alt="Oluwatosin Afolabi"
+          loading="lazy"
+          width="600"
+          height="800"
+        />
+        <div>
+          <div className="kicker">About me</div>
+          <h2>Hi, I’m Folabi</h2>
+          <p>
+            My first engineering work in Lagos involved writing C++ to control live
+            broadcast equipment. When the software sent a command, I could see exactly
+            what the hardware did next.
+          </p>
+          <p>
+            I carried that habit of tracing a decision through a system into backend
+            engineering and security consulting. In 2025 I founded{' '}
+            <a href={company}>Genovo Technologies</a>, where I lead engineering and work
+            on agent permissions, training data quality and model serving.
+          </p>
+          <p>
+            I also co-teach embedded systems at YFE. My research on{' '}
+            <a href="/projects/ten">Temporal Eigenstate Networks</a> was listed as poster
+            WS124 at the AAAI-26 AI in Drug Discovery workshop.
+          </p>
+          <div className="actions">
+            <a className="button" href="/contact">
+              Get in touch ↗
+            </a>
+            <a className="under" href="/uses">
+              My toolkit →
+            </a>
+          </div>
+        </div>
+      </section>
+      <a className="story behind" href="/articles/dragging-in-camera-space">
+        <small>Behind this site</small>
+        <h2>Making a 3D object follow your hand</h2>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </>
   );
-};
+}

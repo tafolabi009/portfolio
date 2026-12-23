@@ -1,0 +1,41 @@
+---
+title: Making a 3D object follow your hand
+abstract: The sculpture on this site used to follow the mouse across the page. Here’s what changed when I gave it a proper drag control.
+date: '2026-12-23'
+topic: Graphics
+---
+
+The first version of the sculpture on [my homepage](/) had an odd habit. Move the mouse towards a navigation link and the sculpture turned. Try to inspect a particular fold and the automatic rotation carried it away.
+
+The original code used the pointer’s position in the browser window. That works for a little parallax. For an object you want to pick up and turn, a more useful input is the distance your hand has moved since the previous event.
+
+## A rotation that survives a quarter turn
+
+Imagine turning a globe to the right, then rolling it onto its side. If the next horizontal drag rotates around the globe’s own north pole, the surface can move vertically under your hand.
+
+I want the axes to stay aligned with the screen. The camera here faces down the negative Z axis, so a horizontal drag turns the model around the world Y axis. A vertical drag turns it around X. For diagonal movement I combine the two into one axis.
+
+```js
+const distance = Math.hypot(dx, dy);
+if (distance > 0) {
+  axis.set(dy / distance, dx / distance, 0);
+  delta.setFromAxisAngle(axis, distance * radiansPerPixel);
+  model.quaternion.premultiply(delta);
+}
+```
+
+The order matters. Premultiplying applies the new rotation outside the model’s existing orientation. This particular shortcut works because the camera and the model’s parent are aligned. A moving camera would need its screen axes transformed into the parent’s coordinate system.
+
+## Letting go
+
+A quick flick should carry a little momentum. A slow drag followed by a pause should stop exactly where I left it. I discard the last velocity sample if the pointer sat still before release.
+
+For a flick, I use exponential decay. With a decay rate of 10 per second, the speed falls to about 37 percent after a tenth of a second. Integrating that decay over the frame gives the distance to turn.
+
+```js
+const decay = Math.exp(-10 * seconds);
+const angle = velocity * (1 - decay) / 10;
+velocity *= decay;
+```
+
+That makes the coast similar on displays with different refresh rates. There’s also a simpler interaction decision behind the maths. Automatic rotation stays paused after a drag. If you turn the sculpture to see something, you get to keep looking at it.
