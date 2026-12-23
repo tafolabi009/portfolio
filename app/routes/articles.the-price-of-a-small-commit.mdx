@@ -1,0 +1,41 @@
+---
+title: The price of a small commit
+abstract: Why a version control system that stores tiny changes can still make you wait for an old file.
+date: '2026-12-23'
+topic: Developer tools
+project: epoch-vcs
+---
+
+Imagine a designer who saves a new version of a 100 MB asset every afternoon. Most days the change is small. On Friday someone asks for the version from three weeks ago.
+
+When I work on [EPOCH VCS](/projects/epoch-vcs), I think about both people in that story. The designer wants a quick commit. The person asking for the old file wants a quick checkout. A storage decision that helps one can make the other wait.
+
+## Put numbers on the trade-off
+
+Take 100 versions. For this example, assume each complete version is 100 MB and each difference from the previous version takes 1 MB. Ignore metadata, compression of complete files and any data shared between snapshots.
+
+Keeping every version in full takes 10,000 MB. Keeping the first version and 99 differences takes 199 MB.
+
+That second number looks excellent until someone asks for version 100. Starting from the first version means applying 99 changes in order. Even if each change is small, there’s work to do at every step.
+
+## Buy back some checkout time
+
+Try a complete copy at versions 1, 11, 21 and so on through 91. Store the other versions as differences.
+
+```text
+10 complete copies × 100 MB = 1,000 MB
+90 differences     ×   1 MB =    90 MB
+Total                       = 1,090 MB
+```
+
+Version 97 now starts with version 91 and needs six changes. No checkout in this example needs more than nine.
+
+These figures describe a toy storage policy. They aren’t benchmark results for EPOCH. A small visual edit can change a large portion of an encoded file, so the constant 1 MB assumption is one of the first things I’d challenge with real assets.
+
+## History and storage answer different questions
+
+A revision has parents because someone made a change on top of earlier work. A stored difference has a base because the system needs some starting bytes to reconstruct a file.
+
+Those relationships can be different. Suppose a branch merges after a long period of independent edits. The merge has two parents. The storage layer could still keep a complete copy of the result. A reader should be able to follow both lines of history without knowing which storage strategy the system chose.
+
+That’s the distinction I like about working on both the revision graph and the diff engine. One tells me how the work happened. The other determines how long I wait to see it again.

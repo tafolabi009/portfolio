@@ -1,0 +1,46 @@
+---
+title: What should an agent leave behind in its log?
+abstract: A worked example of how to explain a blocked tool call without keeping a second copy of the document it touched.
+date: '2026-12-23'
+topic: Agent security
+project: asphallea
+---
+
+A developer asks why an invoice report never appeared. The agent’s last message says it finished reading the invoices. The output folder is empty.
+
+There are several plausible explanations. The agent may never have requested a write. A policy may have denied the request. The tool may have started and failed. All three look identical from the output folder.
+
+In [Asphallea](/projects/asphallea), I work on the part of that story between the agent asking to use a tool and the tool doing its work. Here’s how I think about the evidence a developer needs.
+
+## Give the attempt a name
+
+Suppose one run of an agent reads twelve invoices, tries to save a report and then retries with a different destination. A run identifier groups all that activity. It still leaves us with two writes to tell apart.
+
+I’d give each attempt its own identifier. Here’s an illustrative log, simplified to show the distinction. These are example fields, not the Asphallea API.
+
+```text
+run    call   operation   destination   decision
+r42    c17    write       shared        deny
+r42    c18    write       workspace     allow
+```
+
+The first row explains why the shared folder is empty. The second row raises a new question. Did the report make it into the workspace?
+
+## Record the outcome separately
+
+An allow decision tells us the request passed a check. The disk could still be full. I’d look for a completion event with the same call identifier.
+
+```text
+run    call   event       result
+r42    c18    completed   no_space_left
+```
+
+Now the developer can investigate storage. Making the policy more permissive wouldn’t have helped.
+
+If the process stopped before it reported an outcome, I’d leave the result unknown. Treating every missing completion as a failure can be expensive when the next step is an automatic retry. Think about a tool that sends an invoice instead of saving a draft.
+
+## Leave the invoice out
+
+A useful test for a log design is to hand someone the trace and ask them to explain the empty folder. Can they do it without seeing a customer’s address, bank details or the text of the invoice?
+
+In this example, they can. The two identifiers, destination categories, decisions and final error do most of the work. The extra field I’d want for a policy review is the version of the rule that applied at the time. Today’s policy might give a different answer to yesterday’s request.

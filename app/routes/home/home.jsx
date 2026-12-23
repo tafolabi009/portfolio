@@ -63,20 +63,24 @@ export function Home() {
           <div className="kicker">About me</div>
           <h2>Hi, I’m Folabi</h2>
           <p>
-            My first engineering work in Lagos involved writing C++ to control live
-            broadcast equipment. When the software sent a command, I could see exactly
-            what the hardware did next.
+            I’m Oluwatosin Abioye Afolabi, a software engineer in Lagos. I started out
+            writing C++ to automate live broadcasts at Enca Media Services. Back then, I
+            could watch a piece of equipment respond to a line of code.
           </p>
           <p>
-            I carried that habit of tracing a decision through a system into backend
-            engineering and security consulting. In 2025 I founded{' '}
-            <a href={company}>Genovo Technologies</a>, where I lead engineering and work
-            on agent permissions, training data quality and model serving.
+            After building APIs for logistics and retail teams and working independently
+            on backend security, I founded <a href={company}>Genovo Technologies</a> in
+            2025. I lead engineering and write code for{' '}
+            <a href="/projects/asphallea">Asphallea</a> and{' '}
+            <a href="/projects/synthos">Synthos</a>.
           </p>
           <p>
-            I also co-teach embedded systems at YFE. My research on{' '}
-            <a href="/projects/ten">Temporal Eigenstate Networks</a> was listed as poster
-            WS124 at the AAAI-26 AI in Drug Discovery workshop.
+            I also study how models remember sequences and co-teach embedded systems at
+            YFE. Teaching brings me back to hardware, this time with a student at the
+            keyboard.
+          </p>
+          <p>
+            <a href="/articles/from-broadcast-to-genovo">Read my story →</a>
           </p>
           <div className="actions">
             <a className="button" href="/contact">

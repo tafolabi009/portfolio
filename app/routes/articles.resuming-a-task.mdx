@@ -1,0 +1,51 @@
+---
+title: How do you know a task resumed?
+abstract: Two counters, a deliberate pause and a small test for a scheduler that seems to work.
+date: '2026-12-23'
+topic: Operating systems
+project: tosin-rtos
+---
+
+Suppose you’re building a kernel and the screen starts filling with alternating letters.
+
+```text
+A B A B A B
+```
+
+It’s tempting to call the scheduler finished. Both tasks ran. Each got a turn. But a scheduler that accidentally restarts each task at its entry point could produce exactly the same display.
+
+Working on [my x86 operating system projects](/projects/tosin-rtos) has made me interested in tests that distinguish those two explanations.
+
+## Make the past visible
+
+Give each task a local variable. For this experiment, assume a cooperative scheduler that alternates two runnable tasks whenever one yields. Here’s the body of the first task in pseudocode.
+
+```text
+value = 10
+loop:
+    print("A", value)
+    value = value + 3
+    yield()
+```
+
+The second task starts at 100 and adds 7. If both resume where they left off, the trace should begin like this.
+
+```text
+A 10    B 100
+A 13    B 107
+A 16    B 114
+```
+
+If A keeps printing 10, I’d check whether execution is returning to the initialisation code. If A starts printing values from B’s sequence, I’d look at whether the tasks accidentally share storage. These are leads for debugging. Neither trace proves a specific cause by itself.
+
+## Where does the number live?
+
+There’s a catch. A source-level variable doesn’t tell you what the processor has to preserve. One build might keep the number in a register. Another might put it on the stack. A compiler can also work out part of the sequence ahead of time.
+
+I’d inspect the generated instructions around the yield. If the value lives in memory, the test tells me little about the registers that never carry it. If I want to check a particular register, a small assembly test can put a known value there and compare it after the switch, following the calling convention for that boundary.
+
+## Take away the convenient pause
+
+A voluntary yield happens at a point the program chose. A timer interrupt can arrive between two instructions in the middle of an update.
+
+For that experiment, I’d drop the requirement that A and B alternate. A task might print several times before its turn ends. I’d separate the trace by task and check that each sequence still advances by its own increment. The order between tasks can vary while the arithmetic inside each one stays predictable.

@@ -1,0 +1,44 @@
+---
+title: From live broadcasts in Lagos to building Genovo
+abstract: How I went from writing C++ for broadcast equipment to building tools for AI systems, and why I still make time for microcontrollers.
+date: '2026-12-23'
+topic: Personal
+---
+
+There’s a satisfying thing about writing software for equipment you can see. You send a command. Something in the room is supposed to change. If your program says it worked and the equipment sits there doing nothing, you know which one to believe.
+
+From 2017 to 2019, I worked on live broadcast automation at Enca Media Services in Lagos. I wrote C++ and built interfaces between software and broadcast hardware. Part of the job was taking steps someone had to perform by hand during setup and making the software do them reliably.
+
+I still think about the distance between a program reporting success and a person getting the result they needed.
+
+## When the equipment disappeared
+
+At Tabtech Solutions I worked on backend services for logistics and retail applications. Instead of looking across a room, I had to follow a request through an API and into a database.
+
+Take a common inventory problem. A shop has one unit left. Two people try to buy it at the same time. Both requests can be perfectly valid, and each customer can have permission to place an order. The shop still has only one unit. To understand what happened, you have to look at the two requests together.
+
+That kind of question followed me into independent consulting. From late 2022 through 2024, my work included asynchronous services in Rust, PostgreSQL query tuning and reviews of how applications handled permissions. I also worked on transaction data and fraud detection.
+
+## Starting Genovo
+
+I founded [Genovo Technologies](https://www.genovotech.com/) in January 2025. I lead architecture and code review, coordinate with engineers and designers, and still spend time implementing the systems we work on.
+
+Two projects explain what I do there better than a list of technologies.
+
+With [Asphallea](/projects/asphallea), I’m interested in the moment an AI agent asks to use a tool. Who decides whether the action is allowed? If the tool starts a process, what can that process actually reach? And if a developer asks about the decision tomorrow, what record can we show them?
+
+With [Synthos](/projects/synthos), the question comes earlier. Before a team spends money training a model, what can we learn from a smaller experiment with the proposed data? I also work on serving models with vLLM on Google Cloud. That work makes the costs of memory, context length and concurrency very concrete.
+
+## The projects I build to learn
+
+Sometimes I want to understand a piece of software well enough to build a small version of it. That’s how I approach [compilers](/projects/tocin) and [operating systems](/projects/tosin-rtos). A function call looks simple until you have to decide where its arguments live and how execution gets back to the caller.
+
+Research gives me another way to explore a question. My work on [Temporal Eigenstate Networks](/projects/ten) asks what a model can remember as a sequence grows. The AI in Drug Discovery workshop at AAAI-26 included it in the January 2026 poster programme as WS124.
+
+## Back at the workbench
+
+I studied computer science at the University of the People and I’m studying psychology at Redeemer’s University. Alongside that, I’ve spent time helping other people learn to program, first through RUNTECHSPACE and now as a volunteer co-instructor at the YFE Embedded Systems Workshop.
+
+A microcontroller exercise brings me back to the kind of feedback I had in broadcast work. Say an LED stays dark. The student can inspect the code, check the pin assignment and trace the circuit. I can tell them what I’d check first, but there’s a better question to ask before I do.
+
+What would you expect to see if your explanation were right?
