@@ -57,7 +57,7 @@ export default function Project() {
         )}
         {slug === 'ten' && (
           <a className="under" href={programme}>
-            Poster programme ↗
+            Archived poster programme ↗
           </a>
         )}
       </div>

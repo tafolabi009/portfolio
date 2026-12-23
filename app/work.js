@@ -1,5 +1,6 @@
 const github = 'https://github.com/tafolabi009/';
-export const programme = 'https://aaai26.aidd.sg/index.php/posters/';
+export const programme =
+  'https://web.archive.org/web/20260419212046/https://aaai26.aidd.sg/index.php/posters/';
 export const company = 'https://www.genovotech.com/';
 
 export const work = [
